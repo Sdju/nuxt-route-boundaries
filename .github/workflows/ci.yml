@@ -1,0 +1,34 @@
+name: Prototype checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run build
+      - run: npm run dev:build
+      - name: SSR smoke tests
+        shell: bash
+        run: |
+          node playground/.output/server/index.mjs > /tmp/nuxt.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true; cat /tmp/nuxt.log' EXIT
+          for i in $(seq 1 45); do
+            if curl -fsS http://localhost:3000/ >/dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:smoke

@@ -1,0 +1,41 @@
+{
+  "name": "nuxt-route-boundaries",
+  "version": "0.1.0-alpha.0",
+  "description": "Experimental file-based route error boundaries for Nuxt 4.7+",
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": {
+    ".": {
+      "types": "./dist/types.d.mts",
+      "import": "./dist/module.mjs"
+    }
+  },
+  "main": "./dist/module.mjs",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "nuxt dev playground",
+    "build": "nuxt-module-build build",
+    "prepack": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "dev:build": "nuxt build playground",
+    "test:smoke": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^4.7.0"
+  },
+  "peerDependencies": {
+    "nuxt": ">=4.7.0 <5"
+  },
+  "devDependencies": {
+    "@nuxt/module-builder": "^1.0.0",
+    "nuxt": "^4.7.0",
+    "typescript": "^5.9.0",
+    "@nuxt/schema": "^4.7.0"
+  }
+}
